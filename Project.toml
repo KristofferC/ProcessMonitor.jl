@@ -12,6 +12,12 @@ Printf = "1"
 Unicode = "1"
 julia = "1.10"
 
+# `safe` verifies clean on Julia 1.12; on current nightlies Base's own
+# sigint listener trips the verifier, so tolerate those with unsafe-warn.
+[apps.jtop]
+juliac = true
+trim = "unsafe-warn"
+
 [extras]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
